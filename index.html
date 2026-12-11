@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Esfuerzo Invisible | Trabajadores del Banco de la Nación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rojo-critico: #c41e3a;
+      --rojo-oscuro: #8b0000;
+      --negro: #0a0a0a;
+      --gris-oscuro: #1a1a1a;
+      --gris: #2d2d2d;
+      --blanco: #f5f5f5;
+      --oro: #d4af37;
+      --verde-inclusion: #1a7a4c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--negro);
+      color: var(--blanco);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      background: 
+        linear-gradient(135deg, rgba(10,10,10,0.92) 0%, rgba(139,0,0,0.75) 100%),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%231a1a1a" width="100" height="100"/><path d="M0 50 Q25 30 50 50 T100 50" stroke="%23c41e3a" stroke-width="0.3" fill="none" opacity="0.3"/></svg>');
+      background-size: cover;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(196,30,58,0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--rojo-critico);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 0.5rem 1.5rem;
+      margin-bottom: 2rem;
+      border-radius: 2px;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+    }
+
+    .hero h1 span {
+      color: var(--rojo-critico);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 300;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      opacity: 0.9;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.6;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--rojo-critico);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 1.25rem;
+      opacity: 0.92;
+    }
+
+    /* ===== TRABAJADORES ===== */
+    .trabajadores {
+      background: var(--gris-oscuro);
+      border-left: 6px solid var(--oro);
+      padding: 3rem 2rem;
+      margin: 0 auto;
+      max-width: 1100px;
+    }
+
+    .grid-esfuerzo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .card {
+      background: var(--negro);
+      border: 1px solid #333;
+      padding: 2rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--rojo-critico);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+      color: var(--oro);
+    }
+
+    /* ===== ZONAS OLVIDADAS ===== */
+    .zonas {
+      background: linear-gradient(180deg, var(--negro) 0%, #1a0a0a 100%);
+    }
+
+    .zonas-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .zonas-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .zonas-highlight {
+      background: var(--rojo-oscuro);
+      padding: 2.5rem;
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .zonas-highlight::before {
+      content: '"';
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 8rem;
+      position: absolute;
+      top: -1rem;
+      left: 1rem;
+      opacity: 0.2;
+      line-height: 1;
+    }
+
+    .zonas-highlight p {
+      font-size: 1.25rem;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== LLAMADO DE ATENCIÓN ===== */
+    .llamado {
+      background: var(--rojo-critico);
+      color: white;
+      padding: 5rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .llamado::before {
+      content: '¡ATENCIÓN!';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-12deg);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18vw;
+      opacity: 0.07;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .llamado h2 {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+    }
+
+    .llamado p {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto 1.5rem;
+      font-size: 1.2rem;
+    }
+
+    .llamado strong {
+      background: rgba(0,0,0,0.3);
+      padding: 0.1rem 0.4rem;
+    }
+
+    /* ===== CAPITAL HUMANO ===== */
+    .capital {
+      background: var(--gris-oscuro);
+    }
+
+    .capital-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .capital-item {
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .capital-item .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--oro);
+      line-height: 1;
+    }
+
+    .capital-item h4 {
+      font-size: 1.1rem;
+      margin: 0.5rem 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--negro);
+      border-top: 3px solid var(--rojo-critico);
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 0.95rem;
+      opacity: 0.7;
+      max-width: 600px;
+      margin: 0 auto 1rem;
+    }
+
+    .footer-tag {
+      display: inline-block;
+      margin-top: 1.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: var(--rojo-critico);
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(10px);
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #222;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+    }
+
+    .nav-logo span {
+      color: var(--rojo-critico);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--blanco);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--oro);
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* ===== UTIL ===== */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #444, transparent);
+      margin: 3rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">ESFUERZO <span>BN</span></div>
+    <ul class="nav-links">
+      <li><a href="#trabajadores">Trabajadores</a></li>
+      <li><a href="#zonas">Zonas Remotas</a></li>
+      <li><a href="#llamado">Llamado</a></li>
+      <li><a href="#capital">Capital Humano</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">Red de Agencias · Todo el Perú</div>
+    <h1>
+      EL ESFUERZO<br>
+      <span>INVISIBLE</span>
+    </h1>
+    <p class="hero-sub">
+      Miles de trabajadores del Banco de la Nación llevan la inclusión financiera 
+      a cada rincón del país. Su entrega es diaria, silenciosa y, muchas veces, 
+      sobrehumana. Esta página es un reconocimiento… y un llamado de atención.
+    </p>
+    <div class="scroll-hint">↓ Desplázate</div>
+  </header>
+
+  <!-- TRABAJADORES -->
+  <section id="trabajadores" class="trabajadores">
+    <div class="section-label">La red que sostiene al país</div>
+    <h2>Trabajadores de agencias y oficina principal</h2>
+    <p>
+      Desde las oficinas de Lima hasta las agencias más pequeñas en provincias, 
+      los trabajadores del Banco de la Nación son el verdadero rostro del Estado 
+      ante el ciudadano. Atienden pensiones, pagos, transferencias, consultas y 
+      trámites de personas que, en muchos casos, no tienen otra opción financiera.
+    </p>
+    <p>
+      En la <strong>oficina principal</strong> se planifica, se coordina y se sostiene 
+      la operación nacional. En las <strong>agencias de todo el Perú</strong> se 
+      materializa el servicio: filas, problemas técnicos, urgencias sociales y 
+      la responsabilidad de no fallarle al ciudadano.
+    </p>
+
+    <div class="grid-esfuerzo">
+      <div class="card">
+        <div class="card-icon">🏦</div>
+        <h3>Red de Agencias</h3>
+        <p>Miles de colaboradores atienden diariamente a pensionistas, beneficiarios de programas sociales y ciudadanos de a pie en todo el territorio nacional.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏢</div>
+        <h3>Oficina Principal</h3>
+        <p>Equipos técnicos, operativos y administrativos que sostienen la infraestructura, los sistemas y las políticas que permiten que el servicio llegue a las provincias.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <h3>Inclusión Social</h3>
+        <p>El Banco de la Nación es, para muchas familias, el único punto de contacto formal con el sistema financiero. Los trabajadores son el puente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONAS OLVIDADAS -->
+  <section id="zonas" class="zonas">
+    <div class="zonas-content">
+      <div>
+        <div class="section-label">Las zonas más olvidadas</div>
+        <h2>Esfuerzo sobrehumano para llegar donde nadie más llega</h2>
+        <p>
+          Hay trabajadores que viajan horas por trochas, ríos o caminos de herradura 
+          para abrir una agencia o un punto de atención en distritos donde el Estado 
+          apenas aparece. Llevan la inclusión financiera a comunidades que el mercado 
+          tradicional no considera “rentables”.
+        </p>
+        <p>
+          Ese esfuerzo no es un slogan. Es frío, calor, aislamiento, jornadas 
+          extendidas y la responsabilidad de que un pensionista o un beneficiario 
+          de un programa social reciba su dinero a tiempo. Es inclusión real, 
+          practicada todos los días por personas de carne y hueso.
+        </p>
+      </div>
+      <div class="zonas-highlight">
+        <p>
+          “Llegar a las zonas más olvidadas del Perú no es una meta corporativa: 
+          es el trabajo diario de trabajadores que entienden que la inclusión 
+          financiera es también inclusión social y dignidad ciudadana.”
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LLAMADO DE ATENCIÓN -->
+  <section id="llamado" class="llamado">
+    <h2>Llamado de atención a la Presidencia del Banco</h2>
+    <p>
+      Mientras los trabajadores sostienen con su esfuerzo diario la operación 
+      nacional del Banco de la Nación, la <strong>Presidencia del Banco</strong> 
+      ha demostrado, en la práctica, una falta de respeto hacia quienes hacen 
+      posible el servicio: los trabajadores y sus organizaciones sindicales.
+    </p>
+    <p>
+      No se puede hablar de “modernización” ni de “eficiencia” mientras se 
+      desoye a los sindicatos, se diluyen derechos y se trata al capital humano 
+      como un costo más en una hoja de cálculo. El Banco de la Nación no es 
+      solo infraestructura y sistemas: es, ante todo, las personas que atienden 
+      al ciudadano peruano.
+    </p>
+    <p>
+      Este es un llamado claro y directo: <strong>respeten a los trabajadores</strong>. 
+      Respeten a los sindicatos. Escuchen. Negocien de buena fe. Reconozcan 
+      que sin el esfuerzo de la red de agencias y de la oficina principal, 
+      el discurso de inclusión se queda en papel.
+    </p>
+  </section>
+
+  <!-- CAPITAL HUMANO -->
+  <section id="capital" class="capital">
+    <div class="section-label">El activo más importante</div>
+    <h2>Capital humano: el respeto que se merecen</h2>
+    <p>
+      En la actualidad, ninguna institución —pública o privada— puede pretender 
+      ser sostenible si no coloca al capital humano en el centro. Los trabajadores 
+      del Banco de la Nación no son “recursos”: son profesionales, técnicos, 
+      cajeros, supervisores, analistas y personal de apoyo que cargan con la 
+      responsabilidad de un servicio esencial para millones de peruanos.
+    </p>
+    <p>
+      El respeto se traduce en condiciones laborales dignas, diálogo real con 
+      los sindicatos, reconocimiento del esfuerzo en zonas de difícil acceso, 
+      y políticas que no traten a las personas como números. Sin ese respeto, 
+      cualquier discurso de “transformación digital” o “modernización del Estado” 
+      es vacío.
+    </p>
+
+    <div class="capital-grid">
+      <div class="capital-item">
+        <div class="num">01</div>
+        <h4>Dignidad laboral</h4>
+        <p>Condiciones justas y reconocimiento del esfuerzo diario.</p>
+      </div>
+      <div class="capital-item">
+        <div class="num">02</div>
+        <h4>Diálogo sindical</h4>
+        <p>Escucha real y negociación de buena fe con las organizaciones de trabajadores.</p>
+      </div>
+      <div class="capital-item">
+        <div class="num">03</div>
+        <h4>Inclusión real</h4>
+        <p>Valorar a quienes hacen posible que el Banco llegue a todo el Perú.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      Esta página es un reconocimiento al trabajo de los colaboradores del 
+      Banco de la Nación del Perú y un llamado a que la alta dirección 
+      respete a quienes sostienen el servicio día a día.
+    </p>
+    <p>
+      El esfuerzo de la red de agencias y de la oficina principal no puede 
+      seguir siendo invisible ni menospreciado.
+    </p>
+    <div class="footer-tag">EL ESFUERZO NO SE NEGOCIA</div>
+  </footer>
+
+</body>
+</html>
